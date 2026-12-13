@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 /static/models/ 
 /static/logs/
+/models/*/static

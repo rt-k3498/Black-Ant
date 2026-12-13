@@ -1,5 +1,5 @@
-lazy from playwright.async_api import async_playwright
-lazy import markdownify
+from playwright.async_api import async_playwright
+import markdownify
 import asyncio
 import logging
 from ddgs import DDGS

@@ -15,7 +15,6 @@ copy . .
 
 env BASE_URL=http://127.0.0.1:11434 \
     LLM_MODEL=R3_nano_q4 \
-    MAX_CONTEXT_LENGTH=32768 \
     MAX_TOOL_RESULT_CHARS=10000
 
 run ollama serve > /tmp/ollama.log 2>&1 & \

@@ -1,6 +1,7 @@
 import os
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
+from ....models.R3_nano_q4.model import context_budget
 
 class LLM:
     __system_prompt = ChatPromptTemplate.from_messages([
@@ -13,7 +14,7 @@ class LLM:
         if tools:
             model = model.bind_tools(tools)
         # Bind options last so adding tools cannot replace them.
-        self.llm = model.bind(options={"num_ctx": int(os.getenv("MAX_CONTEXT_LENGTH")), "num_batch": 512})
+        self.llm = model.bind(options={"num_ctx": context_budget.get("context_limit", 1000), "num_batch": 512})
         self.chain = LLM.__system_prompt | self.llm
 
     def __create_llm(self, model: str | None = None, verbose: bool=True):
